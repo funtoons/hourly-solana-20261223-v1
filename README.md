@@ -5,6 +5,7 @@
 ![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-3554cf3e/funtoons/hourly-solana-20261223-v1/reward.svg)
 
 Entry for the [Hourly Solana Trading Bot Challenge (Dec 23)](https://make.fun/c/u-anhtan7d123-hourly-solana-trading-3554cf3e) on make.fun.
+Bounty page: https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-3554cf3e
 
 A deterministic TypeScript bot for the `agent-fun/bars-replay/v1` hourly-bar
 replay over FARTCOIN, JITOSOL, POPCAT, RAY, SOL, WETH and WIF. Every 12 bars
@@ -17,3 +18,9 @@ fee drag low, and a late-window guard ensures the minimum-trades guardrail.
 
 Run: `node main.ts` (Node 22.18+, speaks the bars-replay line protocol on
 stdin/stdout; `vendor/makefun-bars.ts` is the kit SDK shim).
+
+Notes: the bot is long-only, deterministic and offline; it reads only the
+bars the replay harness sends it and emits orders through the vendored SDK.
+Position sizing, stops and the drawdown brake are described above, and the
+late-window guard keeps the trade count above the guardrail minimum without
+overtrading in quiet markets.
